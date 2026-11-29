@@ -8,9 +8,9 @@ Base: *Revisão dos Contratos das APIs e Padrões de Integração* (Sprint 1, 22
 | Ambiente | URL base |
 |---|---|
 | Local | `http://localhost:3000` |
-| DEV | `https://projeto-api-dev.vercel.app` |
-| QA | `https://projeto-api-qa.vercel.app` |
-| PRD | URL de produção da Vercel |
+| DEV | `https://projeto-backend-sigma.vercel.app` |
+| QA | ainda não publicado |
+| PRD | ainda não publicado |
 
 No front-end, a URL base vem da variável de ambiente e todas as chamadas passam pelo cliente HTTP único (`src/services/api.js`).
 

@@ -36,7 +36,7 @@
       "parentId": "env_base",
       "name": "DEV",
       "data": {
-        "base": "https://projeto-api-dev.vercel.app/api"
+        "base": "https://projeto-backend-sigma.vercel.app/api"
       },
       "metaSortKey": 1
     },
