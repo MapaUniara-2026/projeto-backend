@@ -2,7 +2,7 @@
 # Este workflow chama /api/health de cada ambiente a cada 3 dias, o que faz uma consulta ao banco.
 #
 # Configure em: Settings > Secrets and variables > Actions > Variables
-#   HEALTH_URLS = https://projeto-api-dev.vercel.app/api/health https://projeto-api-qa.vercel.app/api/health https://projeto-api.vercel.app/api/health
+#   HEALTH_URLS = https://projeto-backend-sigma.vercel.app/api/health   (DEV; acrescente QA e PRD, separadas por espaço, quando existirem)
 name: Manter Supabase ativo
 
 on:

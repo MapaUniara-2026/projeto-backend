@@ -183,7 +183,9 @@ e acrescente `?schema=dev`, `?schema=qa` ou `?schema=prd` no final.
 ### 5.3 Vercel
 
 1. **Add New → Project**, importe este repositório. Production Branch: `main`.
-2. **Settings → Domains**: adicione `projeto-api-dev.vercel.app` (Git Branch `dev`) e `projeto-api-qa.vercel.app` (Git Branch `qa`).
+2. **Settings → Domains**: associe um domínio a cada branch de ambiente (Git Branch `dev` e `qa`).
+
+   URLs em uso hoje: **DEV** `https://projeto-backend-sigma.vercel.app` (front: `https://mapa-uniara.vercel.app`). QA e PRD ainda não foram publicados.
 3. **Settings → Environment Variables**:
 
 | Variável | Production (PRD) | Preview — branch `qa` | Preview — demais branches (DEV) |
@@ -191,13 +193,13 @@ e acrescente `?schema=dev`, `?schema=qa` ou `?schema=prd` no final.
 | `APP_ENV` | `PRD` | `QA` | `DEV` |
 | `DATABASE_URL` | projeto-prd, 6543, `?schema=prd` | projeto-nao-prd, 6543, `?schema=qa` | projeto-nao-prd, 6543, `?schema=dev` |
 | `DIRECT_URL` | projeto-prd, 5432, `?schema=prd` | projeto-nao-prd, 5432, `?schema=qa` | projeto-nao-prd, 5432, `?schema=dev` |
-| `CORS_ORIGIN` | URL do front PRD | URL do front QA | URL do front DEV, `https://projeto-front-*-<conta>.vercel.app` |
+| `CORS_ORIGIN` | URL do front PRD | URL do front QA | URL do front DEV e dos previews, ex.: `https://mapa-uniara.vercel.app,https://mapa-uniara-*-veronezzi.vercel.app` |
 
 As migrações rodam no build (`scripts/vercel-build.js`), **antes** da nova versão entrar no ar, e só em `dev`, `qa` e `main`. Se a migração falhar, o deploy falha e a versão anterior continua no ar.
 
 ### 5.4 Evitar que o Supabase pause
 
-Projetos gratuitos pausam após 1 semana sem uso. O workflow `manter-supabase-ativo.yml` chama a API a cada 3 dias. Ative criando a variável `HEALTH_URLS` em **Settings → Secrets and variables → Actions → Variables**, com as URLs de `/api/health` dos 3 ambientes separadas por espaço.
+Projetos gratuitos pausam após 1 semana sem uso. O workflow `manter-supabase-ativo.yml` chama a API a cada 3 dias. Ative criando a variável `HEALTH_URLS` em **Settings → Secrets and variables → Actions → Variables**, com as URLs de `/api/health` dos ambientes separadas por espaço (hoje: `https://projeto-backend-sigma.vercel.app/api/health`).
 
 ---
 
